@@ -74,11 +74,12 @@ class MojoTest(OERuntimeTestCase):
         # clang/lld distro an image with an on-target toolchain legitimately has
         # meta-clang's lld there -- on-target testing found exactly that, and an
         # earlier version of this test wrongly called it a leak. What must hold
-        # is that mojo-compiler never collided with or overwrote the system linker.
+        # is that mojo's copy exists and that the two are distinct files, so
+        # mojo-compiler never collided with or overwrote the system linker.
         #
         # That mojo-compiler ships no ${bindir}/lld at all is a build-time
         # property of its FILES, checkable with
-        # "oe-pkgdata-util list-pkg-files mojo-compiler", a runtime test cannot
+        # "oe-pkgdata-util list-pkg-files mojo-compiler"; a runtime test cannot
         # own it, because it cannot tell which package a path came from.
         status, private = self.target.run('ls -1 /usr/lib*/modular/bin/lld')
         msg = 'the private lld is missing, output: %s' % private
