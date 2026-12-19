@@ -1,0 +1,203 @@
+{
+  "actions": {
+    "dep_064378b0e34839f5": {
+      "action_or_workflow_path": "qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml",
+      "affected_files": [
+        "qualcomm/test-sshedge/.github/workflows/qcom-preflight-checks.yml"
+      ],
+      "affected_repos": [
+        "qualcomm/test-sshedge"
+      ],
+      "current_ref_name": "v2",
+      "dependency_id": "dep_064378b0e34839f5",
+      "dependency_type": "job_reusable_workflow",
+      "discovered_via": [],
+      "is_composite": null,
+      "normalized_uses": "qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml@v2",
+      "occurrence_count": 1,
+      "pinned_sha": null,
+      "pinned_uses": null,
+      "resolution_status": "unresolved",
+      "resolved_at_utc": null,
+      "transitive_dependency_ids": []
+    },
+    "dep_0ee671eead39e57d": {
+      "action_or_workflow_path": "qualcomm/armor-checkers/.github/actions/api_checker",
+      "affected_files": [],
+      "affected_repos": [],
+      "current_ref_name": "v1",
+      "dependency_id": "dep_0ee671eead39e57d",
+      "dependency_type": "step_action",
+      "discovered_via": [
+        "dep_24580dbf3f492b12"
+      ],
+      "is_composite": true,
+      "normalized_uses": "qualcomm/armor-checkers/.github/actions/api_checker@v1",
+      "occurrence_count": 0,
+      "pinned_sha": "5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "pinned_uses": "qualcomm/armor-checkers/.github/actions/api_checker@5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "resolution_status": "resolved",
+      "resolved_at_utc": "2026-12-19T03:56:41Z",
+      "transitive_dependency_ids": [
+        "dep_a65d14a9643d2c4f",
+        "dep_53b9e3314beb06ea"
+      ]
+    },
+    "dep_24580dbf3f492b12": {
+      "action_or_workflow_path": "qualcomm/armor-checkers/.github/workflows/armor-checker.yml",
+      "affected_files": [],
+      "affected_repos": [],
+      "current_ref_name": "5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "dependency_id": "dep_24580dbf3f492b12",
+      "dependency_type": "job_reusable_workflow",
+      "discovered_via": [
+        "dep_a7ebb19774a024d0"
+      ],
+      "is_composite": null,
+      "normalized_uses": "qualcomm/armor-checkers/.github/workflows/armor-checker.yml@5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "occurrence_count": 0,
+      "pinned_sha": "5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "pinned_uses": "qualcomm/armor-checkers/.github/workflows/armor-checker.yml@5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "resolution_status": "already_pinned",
+      "resolved_at_utc": null,
+      "transitive_dependency_ids": [
+        "dep_a2da422d649824e0",
+        "dep_0ee671eead39e57d",
+        "dep_cced0d06bf4d106d"
+      ]
+    },
+    "dep_53b9e3314beb06ea": {
+      "action_or_workflow_path": "actions/upload-artifact",
+      "affected_files": [
+        "qualcomm/test-sshedge/.github/workflows/abi_checker/action.yml"
+      ],
+      "affected_repos": [
+        "qualcomm/test-sshedge"
+      ],
+      "current_ref_name": "v4",
+      "dependency_id": "dep_53b9e3314beb06ea",
+      "dependency_type": "step_action",
+      "discovered_via": [
+        "dep_0ee671eead39e57d",
+        "dep_cced0d06bf4d106d"
+      ],
+      "is_composite": false,
+      "normalized_uses": "actions/upload-artifact@v4",
+      "occurrence_count": 1,
+      "pinned_sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "pinned_uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "resolution_status": "resolved",
+      "resolved_at_utc": "2026-12-19T03:43:55Z",
+      "transitive_dependency_ids": []
+    },
+    "dep_a2da422d649824e0": {
+      "action_or_workflow_path": "qualcomm/armor-checkers/.github/workflows/set_checker_vars.yml",
+      "affected_files": [],
+      "affected_repos": [],
+      "current_ref_name": "v1",
+      "dependency_id": "dep_a2da422d649824e0",
+      "dependency_type": "job_reusable_workflow",
+      "discovered_via": [
+        "dep_24580dbf3f492b12"
+      ],
+      "is_composite": null,
+      "normalized_uses": "qualcomm/armor-checkers/.github/workflows/set_checker_vars.yml@v1",
+      "occurrence_count": 0,
+      "pinned_sha": "5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "pinned_uses": "qualcomm/armor-checkers/.github/workflows/set_checker_vars.yml@5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "resolution_status": "resolved",
+      "resolved_at_utc": "2026-12-19T03:56:41Z",
+      "transitive_dependency_ids": [
+        "dep_a65d14a9643d2c4f"
+      ]
+    },
+    "dep_a65d14a9643d2c4f": {
+      "action_or_workflow_path": "actions/checkout",
+      "affected_files": [
+        "qualcomm/test-sshedge/.github/workflows/abi_checker/action.yml"
+      ],
+      "affected_repos": [
+        "qualcomm/test-sshedge"
+      ],
+      "current_ref_name": "v4",
+      "dependency_id": "dep_a65d14a9643d2c4f",
+      "dependency_type": "step_action",
+      "discovered_via": [
+        "dep_a2da422d649824e0",
+        "dep_0ee671eead39e57d",
+        "dep_cced0d06bf4d106d"
+      ],
+      "is_composite": false,
+      "normalized_uses": "actions/checkout@v4",
+      "occurrence_count": 2,
+      "pinned_sha": "11d5960a326750d5838078e36cf38b85af677262",
+      "pinned_uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "resolution_status": "resolved",
+      "resolved_at_utc": "2026-12-19T03:43:54Z",
+      "transitive_dependency_ids": []
+    },
+    "dep_a7ebb19774a024d0": {
+      "action_or_workflow_path": "qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml",
+      "affected_files": [
+        "qualcomm/test-sshedge/.github/workflows/preflight-checker-workflow.yml"
+      ],
+      "affected_repos": [
+        "qualcomm/test-sshedge"
+      ],
+      "current_ref_name": "940a2b8f218dd8fea38cec2ec34776d98f039f69",
+      "dependency_id": "dep_a7ebb19774a024d0",
+      "dependency_type": "job_reusable_workflow",
+      "discovered_via": [],
+      "is_composite": null,
+      "normalized_uses": "qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml@940a2b8f218dd8fea38cec2ec34776d98f039f69",
+      "occurrence_count": 1,
+      "pinned_sha": "940a2b8f218dd8fea38cec2ec34776d98f039f69",
+      "pinned_uses": "qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml@940a2b8f218dd8fea38cec2ec34776d98f039f69",
+      "resolution_status": "already_pinned",
+      "resolved_at_utc": null,
+      "transitive_dependency_ids": [
+        "dep_24580dbf3f492b12"
+      ]
+    },
+    "dep_cced0d06bf4d106d": {
+      "action_or_workflow_path": "qualcomm/armor-checkers/.github/actions/abi_checker",
+      "affected_files": [],
+      "affected_repos": [],
+      "current_ref_name": "v1",
+      "dependency_id": "dep_cced0d06bf4d106d",
+      "dependency_type": "step_action",
+      "discovered_via": [
+        "dep_24580dbf3f492b12"
+      ],
+      "is_composite": true,
+      "normalized_uses": "qualcomm/armor-checkers/.github/actions/abi_checker@v1",
+      "occurrence_count": 0,
+      "pinned_sha": "5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "pinned_uses": "qualcomm/armor-checkers/.github/actions/abi_checker@5eaf3cb741f0dec3c12cdd7aaf933653ace78691",
+      "resolution_status": "resolved",
+      "resolved_at_utc": "2026-12-19T03:56:41Z",
+      "transitive_dependency_ids": [
+        "dep_a65d14a9643d2c4f",
+        "dep_53b9e3314beb06ea"
+      ]
+    }
+  },
+  "generated_at": "2026-12-19T03:56:44Z",
+  "lockfile_version": 1,
+  "root_action_ids": [
+    "dep_064378b0e34839f5",
+    "dep_53b9e3314beb06ea",
+    "dep_a65d14a9643d2c4f",
+    "dep_a7ebb19774a024d0"
+  ],
+  "source": {
+    "max_transitive_depth": 5,
+    "orgs": [
+      "qualcomm"
+    ],
+    "scan_dirs": [
+      "/tmp/sha_pinning_scan_qualcomm_test-sshedge"
+    ]
+  },
+  "transitive_walk_errors": []
+}
