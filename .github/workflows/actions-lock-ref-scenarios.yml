@@ -1,0 +1,74 @@
+# Test workflow reference formats for gh actions-lock and preview_remediation.py.
+# Run manually. No write permissions, external secrets, or deployments required.
+# IMPORTANT: the full repository lockfile must cover this workflow before execution
+# if the repository enforces GitHub Actions dependency lockfiles.
+name: Actions Lock Reference Scenarios
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  major-tags:
+    name: Major floating tags (@v4, @v5)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout using major tag
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python using major tag
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm Python
+        run: python --version
+
+  full-release-tag:
+    name: Full release tag (@v4.6.2)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create small test artifact
+        run: echo 'lockfile reference test' > lock-test.txt
+      - name: Upload artifact using full release tag
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: lock-test
+          path: lock-test.txt
+          retention-days: 1
+      - name: Download artifact using major tag
+        uses: actions/download-artifact@v4
+        with:
+          name: lock-test
+          path: downloaded
+      - name: Check downloaded content
+        run: cat downloaded/lock-test.txt
+
+  full-sha:
+    name: Full commit SHA
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2 commit; test exact SHA reference handling.
+      - name: Checkout using commit SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm checkout
+        run: git rev-parse --short HEAD
+
+# Optional experiments: add ONE of these as an active step in a separate
+# iteration, then regenerate/verify the lockfile. Do not enable all at once.
+#
+# Partial minor tag (may not exist upstream; useful to test resolution failure):
+#   - uses: actions/checkout@v4.1
+#
+# Moving branch ref (tests policy/verification behavior, not a release tag):
+#   - uses: actions/checkout@main
+#
+# Missing/invalid tag (negative test, expected to fail resolution):
+#   - uses: actions/checkout@v999.999.999
+#
+# Local actions (uses: ./path) and reusable workflows (jobs.<id>.uses)
+# require actual action/workflow files, so are intentionally not fabricated here.
